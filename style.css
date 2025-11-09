@@ -45,3 +45,29 @@ canvas { display: block; }
   position: absolute; top: 10px; left: 10px; background: rgba(0,0,0,0.7);
   padding: 8px 12px; border-radius: 6px; font-size: 0.9em; color: #0f0; z-index: 50;
 }
+
+#webcam-video {
+  position: absolute;
+  bottom: 20px;
+  right: 20px;
+  width: 200px; /* Chiều rộng của ô video */
+  height: 150px; /* Chiều cao của ô video */
+  border: 2px solid #0f0; /* Viền xanh lá cây cho hợp tông */
+  border-radius: 8px;
+  object-fit: cover; /* Đảm bảo video lấp đầy khung */
+  
+  /* Lật ngược video như một tấm gương */
+  transform: scaleX(-1);
+
+  /* Ban đầu sẽ ẩn đi */
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.5s;
+  z-index: 90; /* Nằm trên mọi thứ trừ màn hình loading */
+}
+
+/* Class này sẽ làm video hiện ra */
+#webcam-video.active {
+  opacity: 1;
+  visibility: visible;
+}
