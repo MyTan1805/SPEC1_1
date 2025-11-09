@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Overconsumption Art</title>
+  <link rel="stylesheet" href="style.css"/>
+
+  <!-- p5.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/addons/p5.sound.min.js"></script>
+
+  <!-- Three.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.159.0/three.min.js"></script>
+
+  <!-- ml5.js -->
+  <script src="https://unpkg.com/ml5@0.12.2/dist/ml5.min.js"></script>
+</head>
+<body>
+  <div id="loading-screen" class="active">
+    <div class="loader"></div>
+    <p>Loading AI & 3D... Please allow camera.</p>
+  </div>
+
+  <div id="three-container"></div>
+  <video id="webcam-video" autoplay playsinline muted style="display:none;"></video>
+
+  <!-- Chat Phase 1 -->
+  <div id="chat-container" class="phase1">
+    <div id="chat-box">
+      <p id="chat-message">What do you want to buy?</p>
+      <input type="text" id="user-input" placeholder="Type anything..." />
+      <button id="send-button">Send</button>
+    </div>
+    <div id="cta-message"></div>
+  </div>
+
+  <!-- Debug Overlay -->
+  <div id="debug-overlay">Phase: <span id="phase-num">0</span> | Smile: <span id="smile-status">No</span> | Gaze: <span id="gaze-status">No</span></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
